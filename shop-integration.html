@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+
+      document.querySelectorAll(".sidebar-nav a").forEach((link) => {
+        const href = link.getAttribute("href");
+
+        if (href === currentPage) {
+          // Highlight active link
+          link.classList.add("active");
+
+          // Open all parent groups
+          let parent = link.parentElement;
+
+          while (parent) {
+            if (
+              parent.classList.contains("nav-group-content") ||
+              parent.classList.contains("nav-subgroup-content")
+            ) {
+              parent.classList.add("open");
+
+              const toggleBtn = parent.previousElementSibling;
+              if (toggleBtn && toggleBtn.querySelector(".chevron")) {
+                toggleBtn.querySelector(".chevron").textContent = "▾";
+              }
+            }
+            parent = parent.parentElement;
+          }
+        }
+      });
+    });
+  </script>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <a>Economy System</a>
+            <span>›</span>
+            <span class="active">Shop Integration</span>
+          </nav>
+
+          <!-- Page Title -->
+          <h1>Shop Integration with Multiplayer Multiplayer Lobby</h1>
+
+          <!-- Intro -->
+          <p>
+            <strong>Multiplayer Multiplayer Lobby</strong> provides a simple and
+            easy-to-use interface for integrating a shop system into your game.
+            Follow the steps below to set up shop functionality using supported
+            platforms.
+          </p>
+
+          <hr />
+
+          <!-- Steam Integration -->
+          <h2 id="steam-integration">Steam Integration</h2>
+
+          <h3>Enable Inventory Service</h3>
+
+          <p>To create a new store item on Steam, follow these steps:</p>
+
+          <ol>
+            <li>
+              Log in to the <strong>Steamworks Developer</strong> site using
+              your Steam account.
+            </li>
+            <li>
+              Navigate to
+              <strong>Steamworks Settings → Inventory Service</strong> under
+              <strong>Community</strong>.
+              <br />
+              You can also use this direct link (replace
+              <code>{appid}</code> with your game’s App ID):
+              <br />
+              <code>
+                https://partner.steamgames.com/apps/inventoryservice/{appid}
+              </code>
+            </li>
+          </ol>
+
+          <!-- Image 0 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-steam-inventory-link.png"
+              alt="Steam Inventory Service page"
+            />
+            <figcaption>Picture 0 — Steam Inventory Service page</figcaption>
+          </figure>
+
+          <ol start="3">
+            <li>
+              On the Inventory Service page, make sure to
+              <strong>enable the Inventory Service</strong> for your game.
+            </li>
+          </ol>
+
+          <!-- Image 1 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-steam-enable-inventory.png"
+              alt="Enable Inventory Service"
+            />
+            <figcaption>
+              Picture 1 — Enabling Inventory Service for your app
+            </figcaption>
+          </figure>
+
+          <hr />
+
+          <h3>Create a New Store Item</h3>
+
+          <p>
+            Before creating an item, you need to prepare the
+            <strong>ItemDef schema</strong>. This schema defines all information
+            for the item, including images, prices, and descriptions.
+          </p>
+
+          <p>
+            Create a new empty JSON file and paste the ItemDef schema. Below is
+            a basic example:
+          </p>
+
+          <p><strong>Item10.json</strong></p>
+
+          <pre><code class="language-json">{
+  "appid": 2056610,
+  "items": [
+    {
+      "itemdefid": 10,
+      "type": "item",
+      "name": "Game Currency",
+      "name_color": "7D6D00",
+      "price": "1;USD99",
+      "background_color": "3C352E",
+      "item_slot": "Currency",
+      "icon_url": "https://i.ibb.co/H7ypYhr/Achieved.jpg",
+      "icon_url_large": "https://i.ibb.co/H7ypYhr/Achieved.jpg",
+      "tradable": true,
+      "marketable": true
+    }
+  ]
+}</code></pre>
+
+          <p class="doc-note">
+            <strong>Note:</strong> Make sure to update <code>appid</code> and
+            <code>itemdefid</code> to match your game.
+          </p>
+
+          <ol start="2">
+            <li>
+              Upload the JSON file to the
+              <strong>Inventory Service</strong> page.
+            </li>
+          </ol>
+
+          <!-- Image 4 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-steam-upload-json.png"
+              alt="Upload ItemDef JSON"
+            />
+            <figcaption>Picture 4 — Uploading ItemDef JSON file</figcaption>
+          </figure>
+
+          <ol start="3">
+            <li>
+              Reload the page. The item should now appear under the
+              <strong>Item Definitions</strong> section.
+            </li>
+          </ol>
+
+          <!-- Image 5 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-steam-item-definitions.png"
+              alt="Item Definitions section"
+            />
+            <figcaption>
+              Picture 5 — Item appears under Item Definitions
+            </figcaption>
+          </figure>
+
+          <p>Once completed, the item will appear in the in-game shop.</p>
+
+          <hr />
+
+          <!-- EOS Integration -->
+          <h2 id="eos-integration">Epic Online Services Integration</h2>
+
+          <h3>Create an Offer</h3>
+
+          <ol>
+            <li>
+              Navigate to the <strong>Offers</strong> section in the
+              <strong>Epic Games Store Publishing Tools</strong>.
+            </li>
+          </ol>
+
+          <!-- Image 6 -->
+          <figure class="doc-image">
+            <img src="images/shop-eos-offers.png" alt="EOS Offers section" />
+            <figcaption>Picture 6 — EOS Offers section</figcaption>
+          </figure>
+
+          <ol start="2">
+            <li>
+              Click <strong>Create Offer</strong>. A window will appear with the
+              following fields:
+              <ul>
+                <li><strong>Offer Name:</strong> Name of the item or offer.</li>
+                <li>
+                  <strong>Offer Type:</strong> Type of offer (e.g., demo,
+                  special edition, season pass). For this example, select
+                  <strong>Consumable</strong>.
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <!-- Image 7 & 8 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-eos-create-offer.png"
+              alt="Create EOS offer"
+            />
+            <figcaption>Picture 7–8 — Creating a consumable offer</figcaption>
+          </figure>
+
+          <ol start="3">
+            <li>
+              Configure the offer details. Required fields depend on the offer
+              type. For consumable offers, fill in all required fields.
+            </li>
+          </ol>
+
+          <!-- Image 9 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-eos-offer-details.png"
+              alt="EOS offer details"
+            />
+            <figcaption>Picture 9 — Offer details configuration</figcaption>
+          </figure>
+
+          <ol start="4">
+            <li>
+              Click <strong>Save</strong>. The offer status should display
+              <strong>Ready for Stage</strong>.
+            </li>
+          </ol>
+
+          <!-- Image 10 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-eos-offer-ready.png"
+              alt="Offer ready for stage"
+            />
+            <figcaption>Picture 10 — Offer ready for staging</figcaption>
+          </figure>
+
+          <ol start="5">
+            <li>
+              To publish the offer, go to
+              <strong>Release Management</strong> and click
+              <strong>Push to Stage</strong>.
+            </li>
+          </ol>
+
+          <!-- Image 11 -->
+          <figure class="doc-image">
+            <img
+              src="images/shop-eos-push-to-stage.png"
+              alt="Push offer to stage"
+            />
+            <figcaption>Picture 11 — Publishing the offer</figcaption>
+          </figure>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 6, 2025</strong>
+          </p>
+        </article>
+      </main>
+
+      <!-- TOC -->
+      <aside class="toc" id="toc">
+        <h4>On This Page</h4>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

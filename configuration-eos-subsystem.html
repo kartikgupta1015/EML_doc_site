@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+
+      document.querySelectorAll(".sidebar-nav a").forEach((link) => {
+        const href = link.getAttribute("href");
+
+        if (href === currentPage) {
+          // Highlight active link
+          link.classList.add("active");
+
+          // Open all parent groups
+          let parent = link.parentElement;
+
+          while (parent) {
+            if (
+              parent.classList.contains("nav-group-content") ||
+              parent.classList.contains("nav-subgroup-content")
+            ) {
+              parent.classList.add("open");
+
+              const toggleBtn = parent.previousElementSibling;
+              if (toggleBtn && toggleBtn.querySelector(".chevron")) {
+                toggleBtn.querySelector(".chevron").textContent = "▾";
+              }
+            }
+            parent = parent.parentElement;
+          }
+        }
+      });
+    });
+  </script>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <a>Getting Started</a>
+            <span>›</span>
+            <span>Configuration</span>
+            <span>›</span>
+            <span class="active">EOS Subsystem</span>
+          </nav>
+
+          <!-- Page Title -->
+          <h1>Integration with EOS Online Subsystem</h1>
+
+          <!-- Intro -->
+          <p>
+            <strong>EOS Online Subsystem</strong> allows you to implement
+            <strong>Epic Online Services (EOS)</strong> in your project using
+            the Unreal Engine <strong>Online Subsystem (OSS)</strong> plugin.
+          </p>
+
+          <p>
+            This approach integrates EOS directly at the engine level and
+            enables features such as authentication, matchmaking, achievements,
+            and networking through Unreal Engine’s standard Online Subsystem
+            interface.
+          </p>
+
+          <hr />
+
+          <!-- Configuration -->
+          <h2 id="configuration">Configuration</h2>
+
+          <!-- Step 1 -->
+          <h3 id="basic-configuration">Step 1: Basic Configuration</h3>
+
+          <p>
+            The basic configuration for EOS Online Subsystem, such as enabling
+            the plugin and required dependencies, can be completed by following
+            the
+            <strong>EOS Online Subsystem Configuration Guide</strong>.
+          </p>
+
+          <p>
+            Ensure that the EOS Online Subsystem plugin is enabled before
+            proceeding to the next steps.
+          </p>
+
+          <hr />
+
+          <!-- Step 2 -->
+          <h3 id="engine-ini-configuration">
+            Step 2: Add EOS Configuration to <code>DefaultEngine.ini</code>
+          </h3>
+
+          <p>
+            Add the following configuration entries to your
+            <code>DefaultEngine.ini</code> file:
+          </p>
+
+          <pre><code class="language-ini">[OnlineSubsystem]
+DefaultPlatformService=EOS
+ 
+[OnlineSubsystemEOS]
+bEnabled=true
+ClientId=&lt;Your_Client_ID&gt;
+ClientSecret=&lt;Your_Client_Secret&gt;
+ProductId=&lt;Your_Product_ID&gt;
+SandboxId=&lt;Your_Sandbox_ID&gt;
+DeploymentId=&lt;Your_Deployment_ID&gt;
+EncryptionKey=&lt;Your_Encryption_Key&gt;
+</code></pre>
+
+          <p class="doc-note">
+            <strong>Note:</strong> Replace all placeholder values with the
+            actual credentials obtained from the
+            <strong>EOS Developer Portal</strong>.
+          </p>
+
+          <hr />
+
+          <!-- Step 3 -->
+          <h3 id="testing-configuration">Step 3: Test the Configuration</h3>
+
+          <p>
+            Use <strong>Play in Editor (PIE)</strong> to verify that the EOS
+            subsystem is correctly initialized.
+          </p>
+
+          <p>
+            Check the <strong>Output Log</strong> for successful login messages
+            or any error logs to confirm that the configuration is working as
+            expected.
+          </p>
+
+          <hr />
+
+          <!-- Conclusion -->
+          <h2 id="conclusion">Conclusion</h2>
+
+          <p>
+            By following these steps, you can successfully configure the
+            <strong>EOS Online Subsystem</strong> in your
+            <strong>Multiplayer Multiplayer Lobby</strong> project.
+          </p>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 6, 2025</strong>
+          </p>
+        </article>
+      </main>
+
+      <!-- TOC -->
+      <aside class="toc" id="toc">
+        <h4>On This Page</h4>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

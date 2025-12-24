@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item active" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <!-- <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  <a href="configuration.html">Configuration</a>
+                  <span class="chevron">▾</span>
+                </button> -->
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <h1>Extreme Multiplayer Lobby</h1>
+          <p class="doc-subtitle">
+            A complete, production-ready lobby system for Unreal Engine 5
+          </p>
+
+          <!-- <p class="doc-note">Picture 0</p> -->
+          <img src="images/ind_img.png" alt="Description of image" />
+
+          <p>
+            The <strong>Extreme Multiplayer Lobby</strong> is a fully
+            customizable lobby system built for
+            <strong>Unreal Engine 5</strong>, designed to support a wide range
+            of Multiplayer games. It provides a complete, ready-to-use solution
+            for creating a polished and functional lobby experience.
+          </p>
+
+          <p>
+            Players can seamlessly invite friends, manage their inventory, view
+            leaderboards, track achievements, and initiate matchmaking from a
+            single unified interface.
+          </p>
+
+          <p>
+            This system is designed to be flexible, easy to integrate, and
+            adaptable to different game genres and workflows.
+          </p>
+
+          <hr />
+
+          <h2>Features</h2>
+
+          <!-- <ul class="feature-list">
+            <li>
+              <strong>Ready System</strong>
+              <span
+                >Allows players to indicate readiness before match start.</span
+              >
+            </li>
+
+            <li>
+              <strong>Chat</strong>
+              <span>Real-time in-lobby text communication.</span>
+            </li>
+
+            <li>
+              <strong>Friends System</strong>
+              <span>View, manage, and invite friends directly.</span>
+            </li>
+
+            <li>
+              <strong>Emotes</strong>
+              <span>Built-in emote actions for player expression.</span>
+            </li>
+
+            <li>
+              <strong>Shop</strong>
+              <span>Integrated store for in-game or cosmetic purchases.</span>
+            </li>
+
+            <li>
+              <strong>Inventory</strong>
+              <span>Manage owned items directly from the lobby.</span>
+            </li>
+
+            <li>
+              <strong>Player Stats</strong>
+              <span>Organized display of player statistics.</span>
+            </li>
+
+            <li>
+              <strong>Achievements</strong>
+              <span>Track and showcase earned achievements.</span>
+            </li>
+
+            <li>
+              <strong>Leaderboards</strong>
+              <span>Global or local ranking systems.</span>
+            </li>
+
+            <li>
+              <strong>Credits</strong>
+              <span>Dedicated section for development credits.</span>
+            </li>
+
+            <li>
+              <strong>Settings</strong>
+              <span>Personalize the player experience.</span>
+            </li>
+
+            <li>
+              <strong>One-Click Setup</strong>
+              <span>Fast and easy integration into any project.</span>
+            </li>
+          </ul> -->
+
+          <ul class="feature-list">
+            <li>
+              <strong>Ready System</strong> —
+              <span
+                >Allows players to indicate readiness before match start.</span
+              >
+            </li>
+
+            <li>
+              <strong>Chat</strong> —
+              <span>Real-time in-lobby text communication.</span>
+            </li>
+
+            <li>
+              <strong>Friends System</strong> —
+              <span>View, manage, and invite friends directly.</span>
+            </li>
+
+            <li>
+              <strong>Emotes</strong> —
+              <span>Built-in emote actions for player expression.</span>
+            </li>
+
+            <li>
+              <strong>Shop</strong> —
+              <span>Integrated store for in-game or cosmetic purchases.</span>
+            </li>
+
+            <li>
+              <strong>Inventory</strong> —
+              <span>Manage owned items directly from the lobby.</span>
+            </li>
+
+            <li>
+              <strong>Player Stats</strong> —
+              <span>Organized display of player statistics.</span>
+            </li>
+
+            <li>
+              <strong>Achievements</strong> —
+              <span>Track and showcase earned achievements.</span>
+            </li>
+
+            <li>
+              <strong>Leaderboards</strong> —
+              <span>Global or local ranking systems.</span>
+            </li>
+
+            <li>
+              <strong>Credits</strong> —
+              <span>Dedicated section for development credits.</span>
+            </li>
+
+            <li>
+              <strong>Settings</strong> —
+              <span>Personalize the player experience.</span>
+            </li>
+
+            <li>
+              <strong>One-Click Setup</strong> —
+              <span>Fast and easy integration into any project.</span>
+            </li>
+          </ul>
+
+          <hr />
+
+          <h2>Support</h2>
+
+          <p>
+            If you encounter any issues or have questions regarding the
+            <strong>Steam Integration Kit</strong>, please consult the provided
+            documentation or contact our support team.
+          </p>
+
+          <p>
+            We are committed to helping you get the most out of the integration
+            and ensuring a smooth development experience.
+          </p>
+        </article>
+      </main>
+
+      <!-- TOC -->
+      <aside class="toc" id="toc">
+        <h4>On This Page</h4>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+
+      document.querySelectorAll(".sidebar-nav a").forEach((link) => {
+        const href = link.getAttribute("href");
+
+        if (href === currentPage) {
+          // Highlight active link
+          link.classList.add("active");
+
+          // Open all parent groups
+          let parent = link.parentElement;
+
+          while (parent) {
+            if (
+              parent.classList.contains("nav-group-content") ||
+              parent.classList.contains("nav-subgroup-content")
+            ) {
+              parent.classList.add("open");
+
+              const toggleBtn = parent.previousElementSibling;
+              if (toggleBtn && toggleBtn.querySelector(".chevron")) {
+                toggleBtn.querySelector(".chevron").textContent = "▾";
+              }
+            }
+            parent = parent.parentElement;
+          }
+        }
+      });
+    });
+  </script>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <a>Game Systems</a>
+            <span>›</span>
+            <span class="active">Login</span>
+          </nav>
+
+          <!-- Page Title -->
+          <h1>Login with Multiplayer Multiplayer Lobby</h1>
+
+          <!-- Intro -->
+          <p>
+            <strong>Multiplayer Multiplayer Lobby</strong> provides a simple and
+            easy-to-use interface for integrating a login system into your game.
+            This guide walks you through the process of setting up login
+            functionality in your <strong>Unreal Engine 5</strong> project.
+          </p>
+
+          <hr />
+
+          <!-- Prerequisites -->
+          <h2 id="prerequisites">Prerequisites &amp; Important Notes</h2>
+
+          <ul>
+            <li>
+              You must have either <strong>EOS</strong> or
+              <strong>Steam</strong> set up in your project.
+            </li>
+            <li>
+              In most cases, no additional setup is required, as
+              <strong>Multiplayer Multiplayer Lobby</strong> automatically
+              handles the login process.
+            </li>
+          </ul>
+
+          <hr />
+
+          <!-- Steam Configuration -->
+          <h2 id="steam-configuration">Configuration with Steam</h2>
+
+          <p>
+            Both Steam plugin options automatically log in the player when the
+            game starts, so no extra configuration is required.
+          </p>
+
+          <p>
+            You can still bind to responses such as
+            <strong>LoginCompleted</strong> to retrieve the login status and
+            execute your own custom logic.
+          </p>
+
+          <hr />
+
+          <!-- EIK Configuration -->
+          <h2 id="eik-configuration">Configuration with EIK</h2>
+
+          <p>
+            Enabling auto-login with <strong>EOS Integration Kit (EIK)</strong>
+            is straightforward. Simply set the
+            <strong>Auto Login</strong> option to a valid value in the
+            <strong>EOS Integration Kit Settings</strong> under
+            <strong>Project Settings</strong>.
+          </p>
+
+          <h3>For Packaged Builds</h3>
+
+          <figure class="doc-image">
+            <img
+              src="images/login-eik-packaged.png"
+              alt="EIK Auto Login for packaged builds"
+            />
+            <figcaption>
+              Picture 1 — Auto Login configuration for packaged builds
+            </figcaption>
+          </figure>
+
+          <h3>For Editor</h3>
+
+          <figure class="doc-image">
+            <img
+              src="images/login-eik-editor.png"
+              alt="EIK Auto Login for editor"
+            />
+            <figcaption>
+              Picture 2 — Auto Login configuration for editor
+            </figcaption>
+          </figure>
+
+          <p>
+            <strong>AutoLogin with EIK</strong> ensures that players are logged
+            in automatically when the game starts.
+          </p>
+
+          <hr />
+
+          <!-- EOS / Other Systems -->
+          <h2 id="custom-login">Configuration with EOS or Other Systems</h2>
+
+          <p>
+            Under <strong>Function Overrides</strong> in
+            <code>HUD_Lobby</code> (child of <code>UML_HUD_Lobby</code>), you
+            will find several functions that can be overridden to implement
+            custom login logic.
+          </p>
+
+          <figure class="doc-image">
+            <img
+              src="images/login-function-overrides.png"
+              alt="HUD Lobby function overrides"
+            />
+            <figcaption>
+              Picture 0 — Login-related function overrides
+            </figcaption>
+          </figure>
+
+          <p>
+            You can override most of these functions to integrate your own login
+            system if required.
+          </p>
+
+          <hr />
+
+          <!-- Login Completed -->
+          <h2 id="login-completed">Login Completed</h2>
+
+          <p>
+            After completing a manual login process,
+            <strong>Multiplayer Multiplayer Lobby</strong> automatically
+            finalizes the login.
+          </p>
+
+          <p>
+            The system checks every <strong>2 seconds</strong> to determine
+            whether the user is logged in and proceeds accordingly.
+          </p>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 6, 2025</strong>
+          </p>
+        </article>
+      </main>
+
+      <!-- TOC -->
+      <aside class="toc" id="toc">
+        <h4>On This Page</h4>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

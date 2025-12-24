@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item active" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <!-- <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  <a href="configuration.html">Configuration</a>
+                  <span class="chevron">▾</span>
+                </button> -->
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <!-- <a class="nav-item" href="index.html">Home</a> -->
+            <span class="active">Troubleshooting</span>
+          </nav>
+
+          <h1>Troubleshooting</h1>
+
+          <p>
+            This section covers common issues developers may encounter while
+            using
+            <strong>Extreme Ultimate Lobby</strong>, along with clear steps to
+            diagnose and resolve them.
+          </p>
+
+          <p>
+            If an issue persists after following these steps, ensure your
+            platform services (EOS / Steam) are correctly configured and
+            operational.
+          </p>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>Common Issues</h2>
+
+          <!-- ===================== -->
+          <h3>Issue 1: “Not Logged In” Errors</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li>Functions return empty data</li>
+            <li>Online operations fail unexpectedly</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Ensure EOS login is completed before calling EML functions</li>
+            <li>
+              Call <code>EnsureEOSKitIdentityLoggedIn()</code> after EOS login
+            </li>
+            <li>Use <code>IsLoggedIn()</code> to verify login state</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 2: Friends List Empty</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li><code>RefreshFriendsList()</code> returns an empty array</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Verify friends are added in the Epic Games Launcher</li>
+            <li>Ensure the user is logged in with an Epic account</li>
+            <li>Check EOS permissions for friends access</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 3: Invites Not Working</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li>Invites are not received</li>
+            <li>Joining via invite fails</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Call <code>PreCacheFriendMappings()</code> after login</li>
+            <li>Ensure both sender and receiver are logged in</li>
+            <li>Verify EOS overlay is enabled (if using overlay invites)</li>
+            <li>Check network connectivity</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 4: Session Creation Fails</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li>
+              <code>OnCreateSessionComplete</code> fires with
+              <code>bWasSuccessful = false</code>
+            </li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Verify EOS credentials are valid</li>
+            <li>Ensure EOS platform is initialized</li>
+            <li>Check <code>NumPublicConnections</code> is greater than 0</li>
+            <li>Ensure the user is logged in</li>
+            <li>Check EOS service status</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 5: Leaderboard Returns Empty</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li><code>GetLeaderboard()</code> returns no entries</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Verify the leaderboard exists in Epic Developer Portal</li>
+            <li>Ensure the leaderboard name matches exactly</li>
+            <li>Confirm the leaderboard is enabled for your deployment</li>
+            <li>Ensure players have submitted scores</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 6: Achievements Not Loading</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li><code>GetAchievements()</code> returns an empty array</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Verify achievements are defined in Epic Developer Portal</li>
+            <li>Ensure achievements are enabled for your deployment</li>
+            <li>Confirm the user is logged in</li>
+            <li>Wait a few seconds after login before querying achievements</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 7: Matchmaking Never Finds a Match</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li>Matchmaking continues indefinitely</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>Check the <code>MaxRetries</code> setting (default: 4)</li>
+            <li>Verify other players are actively matchmaking</li>
+            <li>Review matchmaking connection and rule settings</li>
+            <li>Call <code>CancelMatchmaking()</code> to stop matchmaking</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h3>Issue 8: Chat Messages Not Appearing</h3>
+
+          <p><strong>Symptoms</strong></p>
+          <ul>
+            <li>Messages are sent but not received</li>
+          </ul>
+
+          <p><strong>Solution</strong></p>
+          <ol>
+            <li>
+              Ensure <code>AEML_LobbyGameState</code> is set in the Game Mode
+            </li>
+            <li>Bind to the <code>OnChatMessageReceived</code> delegate</li>
+            <li>Verify network replication is functioning</li>
+            <li>Confirm the player is in a valid online session</li>
+          </ol>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 6, 2025</strong>
+          </p>
+        </article>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <!-- Scripts -->
+    <script defer src="scripts/sidebar-state.js"></script>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

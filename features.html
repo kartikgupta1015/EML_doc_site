@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item active" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <span class="active">Features</span>
+            <!-- <a class="nav-item" href="advanced-features.html"
+              >Advanced Features</a
+            > -->
+          </nav>
+
+          <h1>Features & Blueprint Function Reference</h1>
+
+          <p>
+            <strong>Extreme Multiplayer Lobby</strong> provides a complete,
+            production-ready Multiplayer lobby system built entirely with
+            Blueprint extensibility in mind. This page explains the available
+            features and core Blueprint functions, starting from basic usage to
+            advanced integrations.
+          </p>
+
+          <p>
+            This guide is written for developers who are
+            <strong>exploring the system for the first time</strong> as well as
+            those who want a deeper reference while implementing custom logic.
+          </p>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>Getting Started (Blueprint Basics)</h2>
+
+          <p>
+            All functionality in Multiplayer Multiplayer Lobby is exposed
+            through Blueprint-friendly classes and functions.
+          </p>
+
+          <ul>
+            <li>
+              Create a Blueprint subclass (for example
+              <code>AEML_LobbyController</code> or <code>HUD</code>) via
+              <strong>Add New → Blueprint Class</strong>.
+            </li>
+            <li>
+              Use the <strong>Event Graph</strong> for logic and the
+              <strong>Designer</strong> tab for UI widgets.
+            </li>
+            <li>
+              Override <code>BlueprintNativeEvent</code> functions using
+              <strong>Add Event</strong>.
+            </li>
+            <li>
+              For async functions, create a <strong>Custom Event</strong> and
+              bind it to delegate pins.
+            </li>
+          </ul>
+
+          <p>
+            Most functions can be accessed by dragging from common references
+            such as
+            <strong>Player Controller</strong>, <strong>HUD</strong>, or
+            <strong>World Context</strong>.
+          </p>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>UEML_Subsystem (Session & Matchmaking)</h2>
+
+          <p>
+            <strong>UEML_Subsystem</strong> is a
+            <strong>GameInstance Subsystem</strong> responsible for creating,
+            finding, joining, and destroying online sessions. It acts as the
+            <em>foundation layer</em> of the lobby system.
+          </p>
+
+          <h3>Core Session Functions</h3>
+
+          <ul>
+            <li><strong>FindMultiplayerSessions</strong></li>
+            <li><strong>CreateSession</strong></li>
+            <li><strong>DestroyMultiplayerSession</strong></li>
+            <li><strong>StartBasicGameMatchmaking</strong></li>
+            <li><strong>CancelMatchmaking</strong></li>
+          </ul>
+          
+          <h3>Delegates & Callbacks</h3>
+
+          <ul>
+            <li><strong>OnFindSessionsComplete</strong></li>
+            <li><strong>OnCreateSessionComplete</strong></li>
+            <li><strong>OnJoinSessionComplete</strong></li>
+            <li><strong>OnDestroySessionComplete</strong></li>
+            <li><strong>OnStartMatchmakingComplete</strong></li>
+            <li><strong>OnMatchmakingCanceled</strong></li>
+          </ul>
+<h4>Example Usage (C++)</h4>
+
+<pre><code class="language-cpp">
+// Get subsystem
+UEML_Subsystem* EMLSubsystem = GetGameInstance()->GetSubsystem<UEML_Subsystem>();
+
+// Bind delegates
+EMLSubsystem->OnCreateSessionComplete.AddDynamic(this, &AMyClass::OnSessionCreated);
+EMLSubsystem->OnFindSessionsComplete.AddDynamic(this, &AMyClass::OnSessionsFound);
+
+// Create session
+EMLSubsystem->CreateSession(
+    true,  // bUseLobbies
+    4,     // NumberOfPublicConnections
+    0,     // NumberOfPrivateConnections
+    true,  // bUsePresence
+    true,  // bAllowInvites
+    false  // bUseVoiceChat
+);
+
+// Find sessions
+EMLSubsystem->FindMultiplayerSessions(true, true); // bUseLobbies, bUsePresence
+</code></pre>
+
+          <h3>Typical Blueprint Flow – Host Lobby</h3>
+
+          <ol>
+            <li>Get <strong>UEML_Subsystem</strong> from Game Instance</li>
+            <li>Bind <strong>OnCreateSessionComplete</strong></li>
+            <li>Call <strong>CreateSession</strong></li>
+            <li>On success → Call <code>OnHostLobbySuccess</code></li>
+            <li>On failure → Call <code>OnHostLobbyFailed</code></li>
+          </ol>
+
+          <h3>Typical Blueprint Flow – Find & Join Lobby</h3>
+
+          <ol>
+            <li>Call <strong>FindMultiplayerSessions</strong></li>
+            <li>Display results in UI</li>
+            <li>Player selects session</li>
+            <li>Call <strong>JoinSession</strong></li>
+            <li>Handle <strong>OnJoinSessionComplete</strong></li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>AEML_LobbyController</h2>
+
+          <p>
+            <strong>AEML_LobbyController</strong> manages player-level lobby
+            actions such as readiness, chat, character selection, and hosting
+            behavior.
+          </p>
+
+          <h3>Core Player Actions</h3>
+
+          <ul>
+            <li><strong>ApplyPlayerDisplayName</strong></li>
+            <iframe
+              src="https://blueprintue.com/render/0qnarp8m/"
+              width="900"
+              height="500"
+              scrolling="no"
+            ></iframe>
+
+            <li><strong>ChangeCharacter</strong></li>
+            <li><strong>SetReady / IsReady</strong></li>
+            <li><strong>IsEveryoneReadyInLobby</strong></li>
+            <iframe
+              src="https://blueprintue.com/render/5n275nu7/"
+              width="900"
+              height="500"
+              scrolling="no"
+            ></iframe>
+            <h4>Example Usage (C++)</h4>
+
+<pre><code class="language-cpp">
+// Send chat message
+LobbyController->SendTextMessage(TEXT("Hello, lobby!"));
+
+// Set ready
+LobbyController->SetReady(true);
+
+// Check if everyone is ready
+if (LobbyController->IsEveryoneReadyInLobby())
+{
+    // Start game or travel to match level
+}
+</code></pre>
+
+          </ul>
+
+          <h3>Typical Blueprint Flow – Ready System</h3>
+
+          <ol>
+            <li>Player clicks Ready</li>
+            <li>Call <strong>SetReady(true)</strong></li>
+            <li>State replicates to all clients</li>
+            <li>Host checks <strong>IsEveryoneReadyInLobby</strong></li>
+          </ol>
+
+          <h3>Lobby Control (Host Only)</h3>
+
+          <ul>
+            <li><strong>HostLobby</strong></li>
+            <li><strong>KickPlayerFromLobby</strong></li>
+            <iframe
+              src="https://blueprintue.com/render/0fjprr7p/"
+              width="900"
+              height="500"
+              scrolling="no"
+            ></iframe>
+
+            <li><strong>OnHostLobbySuccess / OnHostLobbyFailed</strong></li>
+            <iframe
+              src="https://blueprintue.com/render/0elg_aav/"
+              width="900"
+              height="500"
+              scrolling="no"
+            ></iframe>
+            <iframe
+              src="https://blueprintue.com/render/ljax4jcm/"
+              width="900"
+              height="500"
+              scrolling="no"
+            ></iframe>
+          </ul>
+
+          <h3>Typical Blueprint Flow – Chat Message</h3>
+
+          <ol>
+            <li>Player enters text</li>
+            <li>Call <strong>SendTextMessage</strong></li>
+            <li>GameState replicates message</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>AEML_LobbyGameState (Lobby State & Chat)</h2>
+
+          <p>
+            <strong>AEML_LobbyGameState</strong> stores replicated lobby-wide
+            data and handles chat distribution.
+          </p>
+
+          <h3>Delegates</h3>
+
+          <ul>
+            <li><strong>OnChatMessageReceived</strong></li>
+          </ul>
+<h4>Example Usage (C++)</h4>
+
+<pre><code class="language-cpp">
+// In Blueprint Widget
+AEML_LobbyGameState* GameState = GetWorld()->GetGameState<AEML_LobbyGameState>();
+if (GameState)
+{
+    GameState->OnChatMessageReceived.AddDynamic(this, &UMyChatWidget::OnChatMessage);
+}
+</code></pre>
+
+          <h3>Typical Blueprint Flow – Receive Chat</h3>
+
+          <ol>
+            <li>Get <strong>AEML_LobbyGameState</strong></li>
+            <li>Bind <strong>OnChatMessageReceived</strong></li>
+            <li>Update chat UI</li>
+          </ol>
+
+          <iframe
+            src="https://blueprintue.com/render/wu58o5z3/"
+            width="900"
+            height="500"
+            scrolling="no"
+          ></iframe>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>UEML_OnlineFunctions</h2>
+          
+          <h3>Typical Blueprint Flow – Login</h3>
+          
+          <ol>
+            <li>Call <strong>IsLoggedIn</strong></li>
+            <li>If false → show login UI</li>
+            <li>If true → continue to lobby</li>
+          </ol>
+          <h3>Example Usage (C++)</h3>
+          
+          <pre><code class="language-cpp">
+          // Check login status
+          if (UEML_OnlineFunctions::IsLoggedIn(WorldContext))
+          {
+              // Player is logged in
+          }
+          
+          // Get achievements
+          UEML_OnlineFunctions::GetAchievements(
+              WorldContext,
+              FEML_OnAchievementsRefreshed::CreateLambda([](const TArray<FEML_Achievement>& Achievements)
+              {
+                  for (const FEML_Achievement& Achievement : Achievements)
+                  {
+                      UE_LOG(LogTemp, Log, TEXT("Achievement: %s"), *Achievement.Id);
+                  }
+              })
+          );
+          </code></pre>
+
+          <h3>Typical Blueprint Flow – Friend Invite</h3>
+
+          <ol>
+            <li>Call <strong>RefreshFriendsList</strong></li>
+            <li>Select friend</li>
+            <li>Call <strong>InviteUserToGame</strong></li>
+          </ol>
+
+          <iframe
+            src="https://blueprintue.com/render/zts5thph/"
+            width="800"
+            height="500"
+            scrolling="no"
+          ></iframe>
+
+          <h3>Typical Blueprint Flow – Store Purchase</h3>
+
+          <ol>
+            <li>Call <strong>QueryOffers</strong></li>
+            <li>Display items</li>
+            <li>Call <strong>PurchaseOffer</strong></li>
+            <li>Refresh inventory</li>
+          </ol>
+
+          <iframe
+            src="https://blueprintue.com/render/x6lg8bs6/"
+            width="900"
+            height="500"
+            scrolling="no"
+          ></iframe>
+
+          <h3>Typical Blueprint Flow – Profile Image</h3>
+
+          <ol>
+            <li>Call <strong>RequestPlayerProfileImage</strong></li>
+            <li>Wait for async callback</li>
+            <li>Apply texture to UI</li>
+          </ol>
+
+          <hr />
+
+          <!-- ===================== -->
+          <h2>AEML_LobbyHUD</h2>
+
+          <h3>Typical Blueprint Flow – Login to Lobby UI</h3>
+
+          <ol>
+            <li><code>OnLoginProcessStarted</code></li>
+            <li><code>OnLoggedIn</code></li>
+            <li><code>OnLoginFailed</code></li>
+            <li><code>OnLoggedOut</code></li>
+          </ol>
+
+          <hr />
+
+          <h2>System Architecture Overview</h2>
+
+          <ul>
+            <li><strong>UEML_Subsystem</strong> – Sessions & matchmaking</li>
+            <li><strong>AEML_LobbyController</strong> – Player & host logic</li>
+            <li><strong>AEML_LobbyGameState</strong> – Replication & chat</li>
+            <li><strong>AEML_LobbyHUD</strong> – UI flow</li>
+          </ul>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 6, 2025</strong>
+          </p>
+        </article>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+
+    <!-- Scripts -->
+    <script defer src="scripts/sidebar-state.js"></script>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>

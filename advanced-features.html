@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extreme Multiplayer Lobby Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Official documentation for Extreme Multiplayer Multiplayer Lobby for Unreal Engine 5"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Scripts -->
+    <script defer src="scripts/navigation.js"></script>
+    <script defer src="scripts/toc.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="header-left">
+        <div class="logo">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="logo-mark">
+            <img src="images/logo.jpg" alt="Logo" style="height: 30px" />
+          </span>
+          <span class="logo-text">Extreme Multiplayer Lobby</span>
+        </div>
+      </div>
+
+      <nav class="header-center">
+        <a href="#">About</a>
+        <a href="#">Changelog</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Support</a>
+        <!--  -->
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search documentation..."
+            id="searchInput"
+          />
+          <span class="shortcut">CTRL K</span>
+        </div>
+
+        <a href="#" class="icon-btn" title="GitHub">🐙</a>
+        <a href="#" class="icon-btn" title="Community">💬</a>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="doc-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Extreme Multiplayer Lobby</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <!-- Introduction -->
+          <a class="nav-item active" href="index.html">Introduction</a>
+
+          <!-- Getting Started -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Getting Started
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <!-- Configuration -->
+              <div class="nav-subgroup">
+                <button
+                  class="nav-subgroup-title active"
+                  onclick="toggleGroup(this)"
+                >
+                  Configuration
+                  <span class="chevron">▾</span>
+                </button>
+
+                <div class="nav-subgroup-content open">
+                  <a href="configuration-eos-kit.html">EOS Integration Kit</a>
+                  <a href="configuration-eos-subsystem.html">EOS Subsystem</a>
+                  <!-- <a href="configuration-steam-kit.html"
+                    >Steam Integration Kit</a
+                  > -->
+                  <a href="configuration-steam-subsystem.html"
+                    >Steam Subsystem</a
+                  >
+                </div>
+              </div>
+
+              <a href="general-info.html">General Info</a>
+            </div>
+          </div>
+
+          <!-- Game Systems -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Game Systems
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="login.html">Login</a>
+              <a href="lobby-system.html">Lobby System</a>
+              <a href="matchmaking.html">Matchmaking</a>
+            </div>
+          </div>
+
+          <!-- Economy System -->
+          <div class="nav-group">
+            <button class="nav-group-title" onclick="toggleGroup(this)">
+              Economy System
+              <span class="chevron">▾</span>
+            </button>
+
+            <div class="nav-group-content">
+              <a href="shop-integration.html">Shop Integration</a>
+              <a href="inventory-system.html">Inventory System</a>
+            </div>
+          </div>
+          <a class="nav-item" href="features.html">Features</a>
+          <a class="nav-item" href="advanced-features.html"
+            >Advanced Features</a
+          >
+          <a class="nav-item" href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer theme-switcher">
+          <span class="theme-label">Theme</span>
+          <input
+            type="range"
+            min="0"
+            max="3"
+            step="1"
+            value="0"
+            id="themeSlider"
+          />
+          <span class="theme-name" id="themeName">Graphite</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content" id="content">
+        <article class="doc-article">
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <span class="active">Advanced Features</span>
+          </nav>
+
+          <h1>Advanced Features</h1>
+
+          <p>
+            The <strong>Advanced Features</strong> section is intended for
+            developers who have already set up the
+            <strong>Extreme Multiplayer Multiplayer Lobby</strong>
+            and want to extend, customize, or deeply integrate it into their
+            game.
+          </p>
+
+          <p>
+            If you are new to the system, it is recommended to first review
+            <strong>Getting Started</strong>, <strong>Lobby System</strong>,
+            <strong>Matchmaking</strong>, and <strong>Features</strong>.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Custom Matchmaking Logic</h2>
+
+          <p>
+            By default, the lobby uses <strong>client-side matchmaking</strong>,
+            where the host searches for an existing session and creates one if
+            none are found.
+          </p>
+
+          <p>
+            Advanced projects may require additional control, such as custom
+            filters, server-side matchmaking, or third-party backend
+            integration.
+          </p>
+
+          <h3>Common Use Cases</h3>
+          <ul>
+            <li>Ranked or skill-based matchmaking</li>
+            <li>Region-locked matchmaking</li>
+            <li>Private or invite-only sessions</li>
+            <li>Server-authoritative matchmaking</li>
+          </ul>
+
+          <p>
+            Custom matchmaking logic is typically implemented by extending the
+            matchmaking flow triggered from the
+            <strong>Start Matchmaking</strong>
+            action.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Extending the Lobby Lifecycle</h2>
+
+          <p>
+            The lobby exposes several
+            <strong>BlueprintNativeEvents</strong> that allow you to inject
+            logic at key stages of the lobby lifecycle.
+          </p>
+
+          <h3>Key Lifecycle Events</h3>
+          <ul>
+            <li><strong>HostLobby</strong> – Called when hosting begins</li>
+            <li>
+              <strong>OnHostLobbySuccess</strong> – Lobby successfully created
+            </li>
+            <li><strong>OnHostLobbyFailed</strong> – Lobby creation failed</li>
+            <li>
+              <strong>IsEveryoneReadyInLobby</strong> – Validates readiness
+              before matchmaking
+            </li>
+          </ul>
+
+          <p>
+            These events are the correct place to implement loading screens,
+            analytics, validation logic, or UI transitions.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Session Authority & Validation</h2>
+
+          <p>
+            The lobby host acts as the authoritative controller for lobby
+            actions such as starting matchmaking, kicking players, and
+            configuring sessions.
+          </p>
+
+          <p>
+            Advanced projects often include additional validation to ensure only
+            the host can perform critical actions.
+          </p>
+
+          <ul>
+            <li>Validate host-only UI actions</li>
+            <li>Prevent unauthorized match starts</li>
+            <li>Check session ownership before actions</li>
+          </ul>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Advanced Friends & Presence Handling</h2>
+
+          <p>
+            While basic friend invites work automatically, advanced
+            implementations benefit from deeper presence handling.
+          </p>
+
+          <h3>Presence-Based Logic</h3>
+          <ul>
+            <li>Show or hide invite buttons dynamically</li>
+            <li>Display joinable sessions</li>
+            <li>React to real-time presence updates</li>
+          </ul>
+
+          <p>
+            Friend presence updates are asynchronous and should always be
+            handled through delegates rather than polling.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Advanced Progression Systems</h2>
+
+          <h3>Player Stats</h3>
+          <p>
+            Player stats can be queried and updated to track progression such as
+            wins, kills, XP, or custom metrics.
+          </p>
+
+          <h3>Achievements</h3>
+          <p>
+            Achievements can be displayed, tracked, and updated based on
+            gameplay conditions.
+          </p>
+
+          <h3>Leaderboards</h3>
+          <p>
+            Leaderboards support rank-based queries, pagination, and
+            player-centric views.
+          </p>
+
+          <p>
+            For performance reasons, avoid querying stats or leaderboards
+            excessively.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Advanced Economy & Inventory Integration</h2>
+
+          <p>
+            Advanced economy setups often include dynamic offers, entitlement
+            checks, and conditional purchases.
+          </p>
+
+          <ul>
+            <li>Refresh offers dynamically</li>
+            <li>Validate purchases before granting items</li>
+            <li>Re-query inventory after transactions</li>
+          </ul>
+
+          <p>
+            Never assume ownership—always verify owned items after a purchase.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Character & Emote System Extensions</h2>
+
+          <p>
+            Characters and emotes can be extended beyond the default setup to
+            support progression locks, cosmetic unlocks, or platform-specific
+            content.
+          </p>
+
+          <ul>
+            <li>Lock characters behind achievements or stats</li>
+            <li>Tie cosmetics to inventory items</li>
+            <li>Add emote cooldowns or permissions</li>
+          </ul>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Player Profile & Identity</h2>
+
+          <p>
+            Profile data such as player nicknames and profile images are
+            retrieved asynchronously.
+          </p>
+
+          <p>
+            Always provide fallback visuals and avoid blocking UI while profile
+            data is loading.
+          </p>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Blueprint vs C++ Integration</h2>
+
+          <p>
+            The system is designed to support both Blueprint-only and hybrid
+            Blueprint/C++ workflows.
+          </p>
+
+          <ul>
+            <li>
+              Use <strong>Blueprints</strong> for UI, flow control, and rapid
+              iteration
+            </li>
+            <li>
+              Use <strong>C++</strong> for performance-critical or backend-heavy
+              logic
+            </li>
+          </ul>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Error Handling & Reliability</h2>
+
+          <p>
+            Advanced Multiplayer systems must gracefully handle failures such as
+            network errors, login issues, or session creation failures.
+          </p>
+
+          <ul>
+            <li>Always check success flags</li>
+            <li>Handle delegate failures</li>
+            <li>Provide retry options</li>
+            <li>Log errors for debugging</li>
+          </ul>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>Performance & Scalability Tips</h2>
+
+          <ul>
+            <li>Cache frequently used data</li>
+            <li>Avoid repeated async queries</li>
+            <li>Throttle leaderboard and stats requests</li>
+            <li>Disable UI during async operations</li>
+          </ul>
+
+          <hr />
+
+          <!-- ======================= -->
+          <h2>When Should You Use Advanced Features?</h2>
+
+          <p>
+            You should start using advanced features when you need deeper
+            control over matchmaking, lobby flow, backend integration, or
+            performance optimization.
+          </p>
+
+          <p class="doc-updated">
+            Last updated on <strong>January 2025</strong>
+          </p>
+        </article>
+      </main>
+    </div>
+    <footer class="footer">
+      <span>Docs v1.0</span>
+      <span>© 2025</span>
+      <span
+        >Made with <span class="heart">❤️</span> by
+        <strong>AsRock Studios</strong></span
+      >
+      <span><a href="#">Legal</a></span>
+    </footer>
+    <!-- Scripts -->
+    <script defer src="scripts/sidebar-state.js"></script>
+
+    <script>
+      function toggleGroup(button) {
+        const chevron = button.querySelector(".chevron");
+        chevron.textContent = chevron.textContent === "▾" ? "▸" : "▾";
+      }
+
+      function toggleSidebar() {
+        if (window.innerWidth <= 768) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+    </script>
+  </body>
+</html>
